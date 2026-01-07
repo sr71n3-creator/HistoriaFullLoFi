@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Palácio da História - Arquivo Mnemônico</title>
+    
+    <meta name="theme-color" content="#2c2416">
+    <meta name="description" content="Arquivo histórico analógico de estudos históricos">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=IM+Fell+DW+Pica:ital@0;1&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ===== RESET & VARIÁVEIS ===== */
+        :root {
+            --parchment-dark: #2c2416;
+            --parchment-medium: #3d3526;
+            --parchment-light: #4d4536;
+            --ink-primary: #1a0f0a;
+            --ink-secondary: #3d2c1e;
+            --ink-faded: #5d4a35;
+            --gold-leaf: #d4af37;
+            --gold-faded: #b8941f;
+            --bronze: #8a6d4f;
+            --copper: #b55233;
+            --oxidized: #6d5c47;
+            --text-antique: #e8e0d5;
+            --text-faded: #a09988;
+            --shadow-antique: 0 5px 15px rgba(0, 0, 0, 0.4);
+            --transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'IM Fell DW Pica', serif;
+            background: 
+                url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400"><filter id="noise"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" stitchTiles="stitch"/></filter><rect width="400" height="400" filter="url(%23noise)" opacity="0.1"/></svg>'),
+                radial-gradient(circle at 10% 20%, rgba(106, 81, 56, 0.1) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(138, 109, 79, 0.08) 0%, transparent 20%),
+                radial-gradient(circle at 50% 50%, rgba(181, 147, 107, 0.05) 0%, transparent 50%),
+                linear-gradient(135deg, #2c2416 0%, #3d3526 30%, #4d4536 70%, #3d3526 100%);
+            color: var(--text-antique);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            letter-spacing: 0.5px;
+        }
+
+        /* Efeito de borda desgastada */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(to right, rgba(42, 35, 26, 0.8) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(42, 35, 26, 0.8) 1px, transparent 1px),
+                linear-gradient(to right, rgba(26, 19, 15, 0.8) 2px, transparent 2px),
+                linear-gradient(to bottom, rgba(26, 19, 15, 0.8) 2px, transparent 2px);
+            background-size: 20px 20px, 20px 20px, 40px 40px, 40px 40px;
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0.15;
+        }
+
+        /* ===== LAYOUT PRINCIPAL ===== */
+        .app-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+        }
+
+        /* ===== CABEÇALHO ===== */
+        .header {
+            text-align: center;
+            padding: 40px 0 30px;
+            position: relative;
+            border-bottom: 2px solid var(--bronze);
+            margin-bottom: 30px;
+        }
+
+        .logo-container {
+            display: inline-block;
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .logo-icon {
+            font-size: 4rem;
+            color: var(--gold-leaf);
+            margin-bottom: 10px;
+            animation: candleFlicker 4s infinite alternate;
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+        }
+
+        @keyframes candleFlicker {
+            0%, 100% { 
+                transform: scale(1) rotate(-1deg);
+                text-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+            }
+            25% { 
+                transform: scale(1.02) rotate(0deg);
+                text-shadow: 0 0 15px rgba(212, 175, 55, 0.5);
+            }
+            50% { 
+                transform: scale(1) rotate(1deg);
+                text-shadow: 0 0 12px rgba(212, 175, 55, 0.4);
+            }
+            75% { 
+                transform: scale(0.98) rotate(0deg);
+                text-shadow: 0 0 8px rgba(212, 175, 55, 0.2);
+            }
+        }
+
+        .main-title {
+            font-family: 'UnifrakturMaguntia', cursive;
+            font-size: 3.5rem;
+            font-weight: 400;
+            color: var(--gold-leaf);
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+            padding: 0 30px;
+        }
+
+        .main-title::before, .main-title::after {
+            content: '❖';
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--bronze);
+            font-size: 1.5rem;
+            opacity: 0.7;
+        }
+
+        .main-title::before {
+            left: 0;
+        }
+
+        .main-title::after {
+            right: 0;
+        }
+
+        /* ===== CITAÇÃO HISTÓRICA ===== */
+        .historical-quote {
+            font-family: 'Cinzel', serif;
+            color: var(--text-faded);
+            font-size: 1.1rem;
+            font-style: italic;
+            margin: 20px auto 30px;
+            max-width: 800px;
+            line-height: 1.6;
+            text-align: center;
+            position: relative;
+            padding: 20px;
+        }
+
+        .historical-quote::before, .historical-quote::after {
+            content: '"';
+            font-family: 'UnifrakturMaguntia', cursive;
+            font-size: 2rem;
+            color: var(--gold-faded);
+            position: absolute;
+            opacity: 0.5;
+        }
+
+        .historical-quote::before {
+            top: 0;
+            left: 10px;
+        }
+
+        .historical-quote::after {
+            bottom: 0;
+            right: 10px;
+        }
+
+        .quote-author {
+            display: block;
+            text-align: right;
+            margin-top: 10px;
+            font-size: 0.9rem;
+            color: var(--bronze);
+            font-style: normal;
+        }
+
+        /* ===== GRADE DE CAPÍTULOS ===== */
+        .chapters-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+
+        .chapter-card {
+            background: 
+                linear-gradient(135deg, var(--parchment-dark) 0%, var(--parchment-medium) 100%),
+                url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><g opacity="0.1"><line x1="0" y1="0" x2="100" y2="100" stroke="%23d4af37" stroke-width="0.5"/><line x1="100" y1="0" x2="0" y2="100" stroke="%23d4af37" stroke-width="0.5"/></g></svg>');
+            border-radius: 0;
+            padding: 30px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            border: 2px solid var(--bronze);
+            cursor: pointer;
+            box-shadow: 
+                inset 0 0 30px rgba(0,0,0,0.3),
+                0 8px 25px rgba(0,0,0,0.5);
+            transform-style: preserve-3d;
+            transform: translateY(0) rotateX(0);
+            will-change: transform;
+        }
+
+        /* Efeito de elevação ao passar o mouse */
+        .chapter-card:hover {
+            transform: translateY(-10px) rotateX(5deg);
+            border-color: var(--gold-leaf);
+            box-shadow: 
+                inset 0 0 30px rgba(0,0,0,0.3),
+                0 15px 35px rgba(212, 175, 55, 0.2);
+            z-index: 10;
+        }
+
+        /* Efeito de pressionar ao clicar */
+        .chapter-card:active {
+            transform: translateY(-5px) scale(0.98) rotateX(2deg);
+            transition: transform 0.1s ease;
+            box-shadow: 
+                inset 0 0 30px rgba(0,0,0,0.4),
+                0 5px 15px rgba(212, 175, 55, 0.1);
+        }
+
+        /* Texturas no card */
+        .chapter-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(212, 175, 55, 0.05) 0%, transparent 15%),
+                radial-gradient(circle at 80% 70%, rgba(138, 109, 79, 0.03) 0%, transparent 15%);
+            pointer-events: none;
+        }
+
+        .chapter-card::after {
+            content: '';
+            position: absolute;
+            top: 5px;
+            left: 5px;
+            right: 5px;
+            bottom: 5px;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            pointer-events: none;
+        }
+
+        /* Cabeçalho do card */
+        .chapter-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .chapter-number {
+            font-family: 'UnifrakturMaguntia', cursive;
+            font-size: 2.5rem;
+            font-weight: 400;
+            color: var(--gold-leaf);
+            background: linear-gradient(135deg, var(--parchment-medium) 0%, var(--parchment-dark) 100%);
+            width: 70px;
+            height: 70px;
+            border-radius: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid var(--bronze);
+            box-shadow: 
+                inset 0 2px 4px rgba(0,0,0,0.5),
+                0 2px 8px rgba(0,0,0,0.3);
+            position: relative;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .chapter-card:hover .chapter-number {
+            border-color: var(--gold-leaf);
+            box-shadow: 
+                inset 0 2px 4px rgba(0,0,0,0.5),
+                0 0 15px rgba(212, 175, 55, 0.3);
+        }
+
+        .chapter-number::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent 30%, rgba(212, 175, 55, 0.1) 50%, transparent 70%);
+        }
+
+        /* Indicador de vela (apenas decorativo) */
+        .candle-indicator {
+            position: relative;
+            width: 24px;
+            height: 24px;
+            background: 
+                linear-gradient(135deg, var(--parchment-dark) 0%, var(--ink-faded) 100%);
+            border: 1px solid var(--bronze);
+            box-shadow: 
+                inset 0 0 10px rgba(0,0,0,0.8),
+                0 0 5px rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .candle-flame {
+            position: absolute;
+            top: -12px;
+            width: 8px;
+            height: 12px;
+            background: linear-gradient(180deg, var(--gold-leaf) 0%, #ffaa00 50%, #ff5500 100%);
+            border-radius: 50% 50% 20% 20%;
+            opacity: 0.7;
+            transform: scale(0.8);
+            filter: blur(1px);
+            z-index: 2;
+            animation: flameFlicker 2s infinite alternate;
+        }
+
+        @keyframes flameFlicker {
+            0%, 100% { 
+                transform: scale(0.8) translateY(0);
+                opacity: 0.6;
+            }
+            25% { 
+                transform: scale(0.9) translateY(-1px);
+                opacity: 0.8;
+            }
+            50% { 
+                transform: scale(0.7) translateY(0);
+                opacity: 0.5;
+            }
+            75% { 
+                transform: scale(0.85) translateY(-0.5px);
+                opacity: 0.7;
+            }
+        }
+
+        .candle-smoke {
+            position: absolute;
+            top: -20px;
+            width: 4px;
+            height: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            opacity: 0.3;
+            transform: scale(0.5);
+            filter: blur(2px);
+            animation: smokeRise 3s infinite linear;
+        }
+
+        @keyframes smokeRise {
+            0% { 
+                transform: translateY(0) scale(0.5);
+                opacity: 0;
+            }
+            50% { 
+                transform: translateY(-10px) scale(0.8);
+                opacity: 0.3;
+            }
+            100% { 
+                transform: translateY(-20px) scale(1);
+                opacity: 0;
+            }
+        }
+
+        /* Título e descrição */
+        .chapter-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--gold-leaf);
+            line-height: 1.4;
+            font-family: 'Cinzel', serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+            border-bottom: 1px solid var(--bronze);
+            padding-bottom: 10px;
+            transition: var(--transition);
+        }
+
+        .chapter-card:hover .chapter-title {
+            color: var(--gold-faded);
+            border-color: var(--gold-leaf);
+        }
+
+        .chapter-description {
+            color: var(--text-faded);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 25px;
+            min-height: 70px;
+            font-family: 'IM Fell DW Pica', serif;
+            font-style: italic;
+        }
+
+        /* Rodapé do card */
+        .chapter-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            color: var(--text-faded);
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid var(--bronze);
+            font-family: 'Cinzel', serif;
+            transition: var(--transition);
+        }
+
+        .chapter-card:hover .chapter-footer {
+            border-color: var(--gold-leaf);
+        }
+
+        .access-hint {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: var(--bronze);
+            font-size: 0.8rem;
+        }
+
+        /* ===== RODAPÉ DA PÁGINA ===== */
+        .footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-faded);
+            font-size: 0.9rem;
+            margin-top: 60px;
+            border-top: 2px solid var(--bronze);
+            position: relative;
+        }
+
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: -1px;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold-leaf), transparent);
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .footer-link {
+            color: var(--bronze);
+            text-decoration: none;
+            transition: var(--transition);
+            font-family: 'Cinzel', serif;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            position: relative;
+            padding: 5px 0;
+        }
+
+        .footer-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--gold-leaf);
+            transition: width 0.3s ease;
+        }
+
+        .footer-link:hover {
+            color: var(--gold-leaf);
+        }
+
+        .footer-link:hover::after {
+            width: 100%;
+        }
+
+        .copyright {
+            margin-top: 20px;
+            font-size: 0.8rem;
+            opacity: 0.7;
+            font-family: 'IM Fell DW Pica', serif;
+            font-style: italic;
+        }
+
+        /* ===== RESPONSIVIDADE ===== */
+        @media (max-width: 768px) {
+            .app-container {
+                padding: 15px;
+            }
+
+            .main-title {
+                font-size: 2.5rem;
+            }
+
+            .historical-quote {
+                font-size: 1rem;
+                padding: 15px;
+            }
+
+            .chapters-container {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+                gap: 20px;
+            }
+
+            .chapter-card {
+                padding: 25px;
+            }
+
+            .chapter-number {
+                width: 60px;
+                height: 60px;
+                font-size: 2rem;
+            }
+
+            .footer-links {
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .main-title {
+                font-size: 2rem;
+            }
+
+            .logo-icon {
+                font-size: 3rem;
+            }
+
+            .chapters-container {
+                grid-template-columns: 1fr;
+            }
+
+            .chapter-number {
+                width: 50px;
+                height: 50px;
+                font-size: 1.8rem;
+            }
+
+            .candle-indicator {
+                width: 20px;
+                height: 20px;
+            }
+
+            .candle-flame {
+                top: -10px;
+                width: 6px;
+                height: 10px;
+            }
+        }
+
+        /* ===== ANIMAÇÃO DE CARREGAMENTO ===== */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .chapter-card {
+            animation: fadeIn 0.6s ease forwards;
+            opacity: 0;
+        }
+
+        /* Delay para cada card */
+        .chapter-card:nth-child(1) { animation-delay: 0.1s; }
+        .chapter-card:nth-child(2) { animation-delay: 0.2s; }
+        .chapter-card:nth-child(3) { animation-delay: 0.3s; }
+        .chapter-card:nth-child(4) { animation-delay: 0.4s; }
+        .chapter-card:nth-child(5) { animation-delay: 0.5s; }
+        .chapter-card:nth-child(6) { animation-delay: 0.6s; }
+        .chapter-card:nth-child(7) { animation-delay: 0.7s; }
+        .chapter-card:nth-child(8) { animation-delay: 0.8s; }
+        .chapter-card:nth-child(9) { animation-delay: 0.9s; }
+        .chapter-card:nth-child(10) { animation-delay: 1.0s; }
+        .chapter-card:nth-child(11) { animation-delay: 1.1s; }
+        .chapter-card:nth-child(12) { animation-delay: 1.2s; }
+        .chapter-card:nth-child(13) { animation-delay: 1.3s; }
+        .chapter-card:nth-child(14) { animation-delay: 1.4s; }
+        .chapter-card:nth-child(15) { animation-delay: 1.5s; }
+        .chapter-card:nth-child(16) { animation-delay: 1.6s; }
+        .chapter-card:nth-child(17) { animation-delay: 1.7s; }
+        .chapter-card:nth-child(18) { animation-delay: 1.8s; }
+        .chapter-card:nth-child(19) { animation-delay: 1.9s; }
+        .chapter-card:nth-child(20) { animation-delay: 2.0s; }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Cabeçalho -->
+        <header class="header">
+            <div class="logo-container">
+                <div class="logo-icon">
+                    <i class="fas fa-scroll"></i>
+                </div>
+                <h1 class="main-title">Palácio da História</h1>
+            </div>
+            <div id="historicalQuote" class="historical-quote">
+                <!-- Citação histórica será inserida aqui via JavaScript -->
+            </div>
+        </header>
+
+        <!-- Grade de Capítulos -->
+        <div id="chaptersContainer" class="chapters-container">
+            <!-- Capítulos serão inseridos aqui via JavaScript -->
+        </div>
+
+        <!-- Rodapé -->
+        <footer class="footer">
+            <div class="footer-links">
+                <a href="#" class="footer-link">ARTE DA MEMÓRIA</a>
+                <a href="#" class="footer-link">CRONICAS</a>
+                <a href="#" class="footer-link">ANOTAÇÕES</a>
+                <a href="#" class="footer-link">SABEDORIA</a>
+            </div>
+            <p class="copyright">
+                NADA SE PERDE, NADA SE CRIA, TUDO SE TRANSFORMA - MAS A HISTÓRIA PERMANECE<br>
+                © SCRIPTORIUM MNEMÔNICO - ANNO DOMINI MMXXIV
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        // =============================================
+        // CONFIGURAÇÃO PRINCIPAL
+        // =============================================
+        const CONFIG = {
+            totalCapitulos: 54,
+            linksBase: 'https://seuusuario.github.io/historia/capitulo-'
+        };
+
+        // =============================================
+        // SISTEMA DE CITAÇÕES HISTÓRICAS
+        // =============================================
+        const CITACOES_HISTORICAS = [
+            {
+                texto: "A história é testemunha dos tempos, luz da verdade, vida da memória, mestra da vida.",
+                autor: "Cícero",
+                dia: 0
+            },
+            {
+                texto: "Quem não conhece a história está condenado a repeti-la.",
+                autor: "George Santayana",
+                dia: 1
+            },
+            {
+                texto: "A história é um profeta com o olhar voltado para trás.",
+                autor: "Eduardo Galeano",
+                dia: 2
+            },
+            {
+                texto: "A história se repete, a primeira vez como tragédia, a segunda como farsa.",
+                autor: "Karl Marx",
+                dia: 3
+            },
+            {
+                texto: "O estudo da história é o começo da sabedoria política.",
+                autor: "Jean Bodin",
+                dia: 4
+            },
+            {
+                texto: "A história é a essência de inúmeras biografias.",
+                autor: "Thomas Carlyle",
+                dia: 5
+            },
+            {
+                texto: "O que é a história senão uma fábula aceita por todos?",
+                autor: "Napoleão Bonaparte",
+                dia: 6
+            },
+            {
+                texto: "A história é a memória dos estados.",
+                autor: "John F. Kennedy",
+                dia: null
+            },
+            {
+                texto: "A história é filosofia exemplar.",
+                autor: "Dionísio de Halicarnasso",
+                dia: null
+            },
+            {
+                texto: "O historiador é um profeta que olha para trás.",
+                autor: "Friedrich Schlegel",
+                dia: null
+            },
+            {
+                texto: "A história é um romance que aconteceu.",
+                autor: "Ernest Renan",
+                dia: null
+            },
+            {
+                texto: "A história não é apenas o registro dos atos dos homens.",
+                autor: "Leopold von Ranke",
+                dia: null
+            }
+        ];
+
+        function obterCitacaoDoDia() {
+            const hoje = new Date();
+            const diaDaSemana = hoje.getDay();
+            
+            const citacaoDoDia = CITACOES_HISTORICAS.find(c => c.dia === diaDaSemana);
+            
+            if (citacaoDoDia) {
+                return citacaoDoDia;
+            }
+            
+            const citacoesExtras = CITACOES_HISTORICAS.filter(c => c.dia === null);
+            const indiceAleatorio = Math.floor(Math.random() * citacoesExtras.length);
+            
+            return citacoesExtras[indiceAleatorio];
+        }
+
+        // =============================================
+        // SISTEMA DE CAPÍTULOS
+        // =============================================
+        const capitulos = [];
+
+        // Capítulo 00 (Índice)
+        capitulos.push({
+            numero: '00',
+            titulo: 'ÍNDICE MNEMÔNICO',
+            descricao: 'CATÁLOGO DOS PERGAMINHOS DO SCRIPTORIUM',
+            link: '#' // Você substituirá isso depois
+        });
+
+        // Capítulos 01-54 com descrições históricas
+        const descricoesHistoricas = [
+            'AS ORIGENS DO HOMEM E AS PRIMEIRAS CIVILIZAÇÕES',
+            'O CRESCENTE FÉRTIL: BERÇO DAS CIVILIZAÇÕES',
+            'O NILO E O IMPÉRIO DOS FARAÓS',
+            'ENTRE OS RIOS: MESOPOTÂMIA',
+            'O POVO DO LIVRO: HEBREUS',
+            'NAVEGADORES E COMERCIANTES DO MEDITERRÂNEO',
+            'AS CIVILIZAÇÕES DO EXTREMO ORIENTE',
+            'HELAS: O BERÇO DA DEMOCRACIA',
+            'SPQR: SENATUS POPULUSQUE ROMANUS',
+            'A SEGUNDA ROMA: IMPÉRIO BIZANTINO',
+            'A REVELAÇÃO DO PROFETA',
+            'OS POVOS BÁRBAROS E A QUEDA DE ROMA',
+            'A ASCENSÃO DOS FRANCOS',
+            'IGREJA E IMPÉRIO NA IDADE MÉDIA',
+            'O SISTEMA FEUDAL E A VIDA SENHORIAL',
+            'AS CRUZADAS E O RENASCIMENTO COMERCIAL',
+            'A TRANSFORMAÇÃO DO FEUDALISMO',
+            'A FORMAÇÃO DAS MONARQUIAS NACIONAIS',
+            'AS CRISES DO SÉCULO XIV',
+            'AS CIVILIZAÇÕES MEDIEVAIS DO ORIENTE',
+            'AS GRANDES CIVILIZAÇÕES PRÉ-COLOMBIANAS',
+            'A TRANSIÇÃO PARA O CAPITALISMO',
+            'AS REFORMAS RELIGIOSAS',
+            'AS GRANDES NAVEGAÇÕES',
+            'A CHEGADA DOS ESPANHÓIS À AMÉRICA',
+            'O DESCOBRIMENTO DO BRASIL',
+            'OS PRIMEIROS ANOS DA COLONIZAÇÃO',
+            'O MERCANTILISMO E AS POLÍTICAS ECONÔMICAS',
+            'O ESTADO ABSOLUTISTA',
+            'AS RELAÇÕES INTERNACIONAIS NO ANTIGO REGIME',
+            'O ILUMINISMO E A INDEPENDÊNCIA DOS EUA',
+            'A REVOLUÇÃO FRANCESA',
+            'O CICLO DO OURO NO BRASIL',
+            'AS REVOLTAS COLONIAIS',
+            'O IMPÉRIO NAPOLEÔNICO',
+            'O PROCESSO DE INDEPENDÊNCIA DO BRASIL',
+            'OS MOVIMENTOS SOCIAIS DO SÉCULO XIX',
+            'A UNIFICAÇÃO DA ITÁLIA E DA ALEMANHA',
+            'A GUERRA DE SECESSÃO NORTE-AMERICANA',
+            'O PRIMEIRO REINADO',
+            'O PERÍODO REGENCIAL',
+            'O SEGUNDO REINADO',
+            'A ERA DO IMPERIALISMO',
+            'A PARTILHA DA ÁFRICA E DA ÁSIA',
+            'A HEGEMONIA BRITÂNICA',
+            'OS AVANÇOS CIENTÍFICOS DO SÉCULO XIX',
+            'A PROCLAMAÇÃO DA REPÚBLICA',
+            'A POLÍTICA DO CAFÉ COM LEITE',
+            'AS GRANDES GUERRAS MUNDIAIS',
+            'O PERÍODO ENTRE GUERRAS',
+            'A ASCENSÃO DOS REGIMES TOTALITÁRIOS',
+            'A CRISE DE 1929 E O NEW DEAL',
+            'O NAZISMO E A SEGUNDA GUERRA MUNDIAL',
+            'O MUNDO CONTEMPORÂNEO'
+        ];
+
+        for (let i = 1; i <= CONFIG.totalCapitulos; i++) {
+            const descricao = descricoesHistoricas[Math.min(i-1, descricoesHistoricas.length-1)] || 
+                             `PERGAMINHO HISTÓRICO ${i.toString().padStart(2, '0')}`;
+            
+            capitulos.push({
+                numero: i.toString().padStart(2, '0'),
+                titulo: `VOLUME ${i.toString().padStart(2, '0')}`,
+                descricao: descricao,
+                link: `${CONFIG.linksBase}${i.toString().padStart(2, '0')}` // Você ajustará isso
+            });
+        }
+
+        // =============================================
+        // FUNÇÕES DE INICIALIZAÇÃO
+        // =============================================
+        function atualizarCitacao() {
+            const citacao = obterCitacaoDoDia();
+            const quoteElement = document.getElementById('historicalQuote');
+            
+            if (quoteElement) {
+                quoteElement.innerHTML = `
+                    ${citacao.texto}
+                    <span class="quote-author">— ${citacao.autor}</span>
+                `;
+            }
+        }
+
+        function criarCardCapitulo(capitulo) {
+            const card = document.createElement('div');
+            card.className = 'chapter-card';
+            card.dataset.numero = capitulo.numero;
+
+            card.innerHTML = `
+                <div class="chapter-header">
+                    <div class="chapter-number">${capitulo.numero}</div>
+                    <div class="candle-indicator">
+                        <div class="candle-flame"></div>
+                        <div class="candle-smoke"></div>
+                    </div>
+                </div>
+                
+                <h3 class="chapter-title">${capitulo.titulo}</h3>
+                
+                <p class="chapter-description">
+                    ${capitulo.descricao}
+                </p>
+                
+                <div class="chapter-footer">
+                    <div class="access-hint">
+                        <i class="fas fa-hand-pointer"></i>
+                        <span>TOQUE PARA CONSULTAR</span>
+                    </div>
+                </div>
+            `;
+
+            // Adicionar evento de clique/touch
+            card.addEventListener('click', (e) => {
+                // Efeito visual de clique
+                card.style.transform = 'translateY(-5px) scale(0.98) rotateX(2deg)';
+                
+                // Restaurar após 150ms
+                setTimeout(() => {
+                    card.style.transform = 'translateY(-10px) rotateX(5deg)';
+                }, 150);
+                
+                // Abrir link após breve delay para ver o efeito
+                setTimeout(() => {
+                    if (capitulo.link && capitulo.link !== '#') {
+                        window.open(capitulo.link, '_blank');
+                    } else {
+                        // Para o índice, apenas mensagem
+                        mostrarMensagem(`Este é o índice principal - Capítulo ${capitulo.numero}`, 'info');
+                    }
+                }, 200);
+            });
+
+            // Para dispositivos touch, prevenir double-tap zoom
+            card.addEventListener('touchstart', (e) => {
+                e.preventDefault();
+            }, { passive: false });
+
+            return card;
+        }
+
+        function carregarCapitulos() {
+            const container = document.getElementById('chaptersContainer');
+            
+            if (!container) return;
+            
+            container.innerHTML = '';
+            
+            capitulos.forEach(capitulo => {
+                const card = criarCardCapitulo(capitulo);
+                container.appendChild(card);
+            });
+        }
+
+        function mostrarMensagem(texto, tipo = 'info') {
+            // Cores baseadas no tipo
+            const cores = {
+                success: '#d4af37',
+                warning: '#b55233',
+                error: '#8a3324',
+                info: '#8a6d4f'
+            };
+
+            // Criar elemento da mensagem
+            const mensagem = document.createElement('div');
+            mensagem.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: linear-gradient(135deg, var(--parchment-dark) 0%, var(--parchment-medium) 100%);
+                color: ${cores[tipo] || cores.info};
+                padding: 15px 25px;
+                border-radius: 0;
+                border: 1px solid var(--bronze);
+                box-shadow: 
+                    inset 0 0 10px rgba(0,0,0,0.5),
+                    0 5px 20px rgba(0,0,0,0.6);
+                z-index: 10000;
+                max-width: 300px;
+                animation: slideIn 0.3s ease;
+                font-family: 'Cinzel', serif;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+                font-size: 0.9rem;
+            `;
+
+            // Adicionar estilo de animação
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes slideIn {
+                    from { transform: translateX(100%); opacity: 0; }
+                    to { transform: translateX(0); opacity: 1; }
+                }
+                @keyframes slideOut {
+                    from { transform: translateX(0); opacity: 1; }
+                    to { transform: translateX(100%); opacity: 0; }
+                }
+            `;
+            document.head.appendChild(style);
+
+            mensagem.innerHTML = `
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <i class="fas fa-${tipo === 'success' ? 'check' : 
+                                     tipo === 'warning' ? 'exclamation-triangle' : 
+                                     tipo === 'error' ? 'times' : 'info-circle'}"></i>
+                    <span>${texto}</span>
+                </div>
+            `;
+
+            document.body.appendChild(mensagem);
+
+            // Remover após 3 segundos
+            setTimeout(() => {
+                mensagem.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => {
+                    if (mensagem.parentNode) {
+                        mensagem.parentNode.removeChild(mensagem);
+                    }
+                    if (style.parentNode) {
+                        style.parentNode.removeChild(style);
+                    }
+                }, 300);
+            }, 3000);
+        }
+
+        // =============================================
+        // INICIALIZAÇÃO DA APLICAÇÃO
+        // =============================================
+        document.addEventListener('DOMContentLoaded', () => {
+            // Atualizar citação
+            atualizarCitacao();
+            
+            // Carregar capítulos
+            carregarCapitulos();
+            
+            // Efeito sonoro de pena ao clicar (opcional)
+            const cards = document.querySelectorAll('.chapter-card');
+            cards.forEach(card => {
+                card.addEventListener('click', () => {
+                    // Som opcional de página virando
+                    const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                    if (audioContext) {
+                        const oscillator = audioContext.createOscillator();
+                        const gainNode = audioContext.createGain();
+                        
+                        oscillator.connect(gainNode);
+                        gainNode.connect(audioContext.destination);
+                        
+                        oscillator.frequency.value = 400;
+                        oscillator.type = 'sine';
+                        
+                        gainNode.gain.setValueAtTime(0.03, audioContext.currentTime);
+                        gainNode.gain.exponentialRampToValueAtTime(0.001, audioContext.currentTime + 0.3);
+                        
+                        oscillator.start(audioContext.currentTime);
+                        oscillator.stop(audioContext.currentTime + 0.3);
+                    }
+                });
+            });
+
+            console.log('✅ SCRIPTORIUM MNEMÔNICO - INICIALIZADO');
+            console.log('📜 Sistema simplificado - apenas navegação por links');
+        });
+
+        // =============================================
+        // FUNÇÃO PARA VOCÊ INSERIR OS LINKS
+        // =============================================
+        function atualizarLinks(novosLinks) {
+            // Exemplo de uso:
+            // atualizarLinks({
+            //     '00': 'https://seulink.com/indice',
+            //     '01': 'https://seulink.com/capitulo-01',
+            //     '02': 'https://seulink.com/capitulo-02',
+            //     // ... todos os 54 capítulos
+            // });
+            
+            // Atualiza os links nos capítulos
+            capitulos.forEach(capitulo => {
+                if (novosLinks[capitulo.numero]) {
+                    capitulo.link = novosLinks[capitulo.numero];
+                }
+            });
+            
+            // Recarrega os cards com os novos links
+            carregarCapitulos();
+            
+            mostrarMensagem('Links atualizados com sucesso!', 'success');
+        }
+
+        // Exponha a função globalmente para você usar
+        window.atualizarLinks = atualizarLinks;
+    </script>
+</body>
+</html>
